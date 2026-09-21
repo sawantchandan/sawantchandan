@@ -1,0 +1,22 @@
+.pj-navbar {
+    background-color: #1f3b57;
+}
+
+.card-kpi {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.card-kpi .kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.table thead th {
+    white-space: nowrap;
+}
+
+.low-stock-row {
+    background-color: #fff3cd !important;
+}

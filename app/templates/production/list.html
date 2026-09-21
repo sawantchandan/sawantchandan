@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Production - PJ Mouldings ERP{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Production Entries</h2>
+    <a href="{{ url_for('production.new_production') }}" class="btn btn-primary">+ Add Entry</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Date</th><th>Product</th><th>Type</th><th class="text-end">Quantity</th><th>Reference</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+            {% for e in entries %}
+                <tr>
+                    <td>{{ e.entry_date }}</td>
+                    <td>{{ e.product.name }} ({{ e.product.code }})</td>
+                    <td>
+                        {% if e.movement_type == 'OPENING' %}
+                            <span class="badge bg-info text-dark">{{ e.movement_type_label }}</span>
+                        {% else %}
+                            <span class="badge bg-primary">{{ e.movement_type_label }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">{{ e.quantity_in|round(2) }} {{ e.product.unit }}</td>
+                    <td>{{ e.reference or "-" }}</td>
+                    <td>{{ e.notes or "-" }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="text-center text-muted">No production entries yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - PJ Mouldings ERP{% endblock %}
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card card-kpi p-3">
+            <div class="text-muted">Active Products</div>
+            <div class="kpi-value">{{ total_products }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-kpi p-3">
+            <div class="text-muted">Total Stock Value</div>
+            <div class="kpi-value">Rs. {{ "%.2f"|format(total_stock_value) }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-kpi p-3">
+            <div class="text-muted">Total Sales (All Time)</div>
+            <div class="kpi-value">Rs. {{ "%.2f"|format(total_sales_amount) }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-kpi p-3">
+            <div class="text-muted">Low Stock Items</div>
+            <div class="kpi-value {% if low_stock_products %}text-danger{% endif %}">{{ low_stock_products|length }}</div>
+        </div>
+    </div>
+</div>
+
+{% if low_stock_products %}
+<div class="alert alert-warning">
+    <strong>Low stock alert:</strong>
+    {% for p in low_stock_products %}
+        <span class="badge bg-warning text-dark">{{ p.name }} ({{ p.current_stock|round(2) }} {{ p.unit }})</span>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Recent Production</span>
+                <a href="{{ url_for('production.new_production') }}" class="btn btn-sm btn-primary">+ Add Entry</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Date</th><th>Product</th><th>Type</th><th class="text-end">Qty</th></tr></thead>
+                    <tbody>
+                    {% for m in recent_production %}
+                        <tr>
+                            <td>{{ m.entry_date }}</td>
+                            <td>{{ m.product.name }}</td>
+                            <td>{{ m.movement_type_label }}</td>
+                            <td class="text-end">{{ m.quantity_in|round(2) }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="4" class="text-muted text-center">No production recorded yet.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Recent Sales</span>
+                <a href="{{ url_for('sales.new_sale') }}" class="btn btn-sm btn-primary">+ Add Entry</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Date</th><th>Product</th><th>Customer</th><th class="text-end">Qty</th><th class="text-end">Amount</th></tr></thead>
+                    <tbody>
+                    {% for m in recent_sales %}
+                        <tr>
+                            <td>{{ m.entry_date }}</td>
+                            <td>{{ m.product.name }}</td>
+                            <td>{{ m.customer_name }}</td>
+                            <td class="text-end">{{ m.quantity_out|round(2) }}</td>
+                            <td class="text-end">Rs. {{ "%.2f"|format(m.amount or 0) }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5" class="text-muted text-center">No sales recorded yet.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

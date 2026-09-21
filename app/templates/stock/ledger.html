@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - Stock Ledger{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ product.name }} <small class="text-muted">({{ product.code }})</small></h2>
+    <a href="{{ url_for('stock.summary') }}" class="btn btn-link">&larr; Back to Stock Summary</a>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-3">
+        <div class="card card-kpi p-3">
+            <div class="text-muted">Current Stock</div>
+            <div class="kpi-value">{{ product.current_stock|round(2) }} {{ product.unit }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-kpi p-3">
+            <div class="text-muted">Rate</div>
+            <div class="kpi-value">Rs. {{ "%.2f"|format(product.rate or 0) }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">Movement History</div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Date</th><th>Type</th><th class="text-end">In</th><th class="text-end">Out</th>
+                    <th class="text-end">Balance</th><th>Customer/Reference</th><th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in ledger_rows %}
+                <tr>
+                    <td>{{ row.movement.entry_date }}</td>
+                    <td>{{ row.movement.movement_type_label }}</td>
+                    <td class="text-end">{{ (row.movement.quantity_in or 0)|round(2) }}</td>
+                    <td class="text-end">{{ (row.movement.quantity_out or 0)|round(2) }}</td>
+                    <td class="text-end"><strong>{{ row.balance|round(2) }}</strong></td>
+                    <td>{{ row.movement.customer_name or row.movement.reference or "-" }}</td>
+                    <td>{{ row.movement.notes or "-" }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="text-center text-muted">No movements recorded for this product yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

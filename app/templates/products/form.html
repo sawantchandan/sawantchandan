@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - PJ Mouldings ERP{% endblock %}
+{% block content %}
+<h2 class="mb-4">{{ title }}</h2>
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.name.label(class="form-label") }}
+                {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else "")) }}
+                {% for error in form.name.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form.code.label(class="form-label") }}
+                {{ form.code(class="form-control" + (" is-invalid" if form.code.errors else "")) }}
+                {% for error in form.code.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.unit.label(class="form-label") }}
+                    {{ form.unit(class="form-control" + (" is-invalid" if form.unit.errors else "")) }}
+                    {% for error in form.unit.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.category.label(class="form-label") }}
+                    {{ form.category(class="form-control") }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.rate.label(class="form-label") }}
+                    {{ form.rate(class="form-control" + (" is-invalid" if form.rate.errors else "")) }}
+                    {% for error in form.rate.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.low_stock_threshold.label(class="form-label") }}
+                    {{ form.low_stock_threshold(class="form-control") }}
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Product</button>
+            <a href="{{ url_for('products.list_products') }}" class="btn btn-link">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

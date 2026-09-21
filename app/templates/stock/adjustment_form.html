@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Stock Adjustment - PJ Mouldings ERP{% endblock %}
+{% block content %}
+<h2 class="mb-4">Stock Adjustment</h2>
+<p class="text-muted">Use this only for corrections - e.g. damaged goods, physical count mismatches.</p>
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.product_id.label(class="form-label") }}
+                {{ form.product_id(class="form-select" + (" is-invalid" if form.product_id.errors else "")) }}
+                {% for error in form.product_id.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form.direction.label(class="form-label") }}
+                {{ form.direction(class="form-select") }}
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.entry_date.label(class="form-label") }}
+                    {{ form.entry_date(class="form-control" + (" is-invalid" if form.entry_date.errors else ""), type="date") }}
+                    {% for error in form.entry_date.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.quantity.label(class="form-label") }}
+                    {{ form.quantity(class="form-control" + (" is-invalid" if form.quantity.errors else "")) }}
+                    {% for error in form.quantity.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                </div>
+            </div>
+            <div class="mb-3">
+                {{ form.notes.label(class="form-label") }}
+                {{ form.notes(class="form-control" + (" is-invalid" if form.notes.errors else ""), rows="2") }}
+                {% for error in form.notes.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+            <button type="submit" class="btn btn-primary">Save Adjustment</button>
+            <a href="{{ url_for('stock.summary') }}" class="btn btn-link">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
