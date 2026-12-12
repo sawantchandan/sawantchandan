@@ -7,3 +7,4 @@ instance/*.db
 .env
 *.egg-info/
 .DS_Store
+social/edited/
