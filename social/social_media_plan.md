@@ -24,7 +24,7 @@ What I changed on every video:
 
 ## 2. Ready-to-paste captions
 
-Replace `[Brand]`, `[City]` and `[phone/website]` with your details.
+Replace `[City]` and `[phone/website]` with your details.
 
 ### Video 3: Ornate white (post FIRST, it's the strongest)
 **Instagram caption**
@@ -35,7 +35,7 @@ Replace `[Brand]`, `[City]` and `[phone/website]` with your details.
 > #framemoulding #pictureframes #photoframes #interiordesign #homedecor #mirrorframe #artframing #framingshop #handcrafted #interiordesigner #[city]business #madeinindia
 
 **YouTube Shorts title:** `This Frame Moulding Detail Is Unreal 😍 #shorts #framing #interiordesign`
-**Description:** Ornate white carved frame moulding from [Brand]. Suited to mirrors, art and premium photo frames. Trade and bulk enquiries: [phone/website]
+**Description:** Ornate white carved frame moulding from PJE INDUSTRIES LLP. Suited to mirrors, art and premium photo frames. Trade and bulk enquiries: [phone/website]
 
 ### Video 2: Moulding wall
 **Instagram caption**
